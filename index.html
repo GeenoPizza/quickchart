@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="QC Drummer">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>html,body{margin:0;background:#0A0B0C;}</style>
 <script>window.QCD_STANDALONE=true;</script>
@@ -368,7 +368,7 @@
   #qcd-app #topbar {display:flex;}
   #qcd-app #sidebar {position:fixed; top:0; left:0; z-index:66; height:100vh; transform:translateX(-100%); transition:transform .2s ease; box-shadow:8px 0 24px rgba(0,0,0,.4);}
   #qcd-app #sidebar.open {transform:translateX(0);}
-  #qcd-app #editorPanel {padding:70px 14px 20px;}
+  #qcd-app #editorPanel {padding:16px 14px 24px;}
   #qcd-app .view-bar {padding:10px 14px 6px;}
   #qcd-app .card {padding:13px;}
 }
@@ -402,7 +402,7 @@
 /* ===== interfaccia compatta ===== */
 #qcd-app.ui-sm .card{padding:12px; border-radius:16px; margin-bottom:12px;}
 #qcd-app.ui-sm .card h2{font-size:14px; margin-bottom:10px;}
-#qcd-app.ui-sm #editorPanel{padding:70px 12px 14px;}
+#qcd-app.ui-sm #editorPanel{padding:16px 12px 20px;}
 #qcd-app.ui-sm .hdr-title{font-size:20px; min-height:40px;}
 #qcd-app.ui-sm .hdr-artist{font-size:13px; min-height:32px;}
 #qcd-app.ui-sm .hdr-row{margin-top:10px; gap:8px;}
@@ -435,7 +435,7 @@
 #qcd-app.ui-sm #btnExitLive{min-height:38px; padding:0 12px; font-size:14px;}
 #qcd-app.ui-sm #liveNav button{min-height:38px; min-width:38px; font-size:24px;}
 #qcd-app.ui-sm #liveNav .nav-label{min-width:60px; max-width:130px; font-size:12.5px;}
-@container qcd (max-width:899px){ #qcd-app.ui-sm #editorPanel{padding:70px 12px 14px;} }
+@container qcd (max-width:899px){ #qcd-app.ui-sm #editorPanel{padding:16px 12px 20px;} }
 @media print{ #qcd-app #viewToggle{display:none !important;} }
 #qcd-app #backupInfo{padding:8px 14px 0; font-size:11.5px; line-height:1.35; color:var(--text-dim); border-top:1px solid var(--border);}
 #qcd-app #backupInfo.stale{color:var(--acid);}
