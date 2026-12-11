@@ -1,5 +1,5 @@
-const CACHE = "qcd-v2.3";
-const FILES = ["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png",
+const CACHE = "qcd-v2.4";
+const FILES = ["./","index.html","manifest.webmanifest","favicon.svg","icon-192.png","icon-512.png",
   "vendor/vexflow-min.js","vendor/html2canvas.min.js","vendor/jspdf.umd.min.js","vendor/inter.woff2"];
 self.addEventListener("install", e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));
