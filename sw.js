@@ -1,4 +1,4 @@
-const CACHE = "qcd-v2.5";
+const CACHE = "qcd-v2.6";
 const FILES = ["./","index.html","manifest.webmanifest","favicon.svg","icon-192.png","icon-512.png",
   "vendor/vexflow-min.js","vendor/html2canvas.min.js","vendor/jspdf.umd.min.js","vendor/inter.woff2"];
 self.addEventListener("install", e=>{
