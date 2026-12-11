@@ -143,7 +143,7 @@
 #qcd-app #sidebar-footer {padding:12px 16px; border-top:1px solid var(--border); font-size:11.5px; color:var(--text-dim); text-align:center;}
 
 #qcd-app #main {flex:1; min-width:0; height:100vh; overflow-y:auto;}
-#qcd-app #editorPanel {padding:108px 20px 20px; max-width:900px; margin:0 auto;}
+#qcd-app #editorPanel {padding:28px 28px 36px; max-width:980px; margin:0 auto;}
 #qcd-app .card {background:var(--surface); border:none; border-radius:20px; padding:18px; margin-bottom:16px;}
 #qcd-app .card h2 {margin:0 0 14px 0; font-size:16px; color:var(--text); font-weight:700; display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
 #qcd-app .card h2 small {font-size:12px; font-weight:600; color:var(--text-dim);}
@@ -271,7 +271,7 @@
 #qcd-app #liveBar { position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top:1px solid var(--border); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); display:none; align-items:center; justify-content:space-between; gap:10px 14px; flex-wrap:wrap; z-index:70; }
 #qcd-app #liveBar .live-actions {display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
 #qcd-app #btnExitLive {min-height:48px; padding:0 18px; font-size:15px; font-weight:700;}
-#qcd-app.live #appShell, #qcd-app.live #topbar {display:none;}
+#qcd-app.live #appShell {display:none;}
 #qcd-app.live #liveBar {display:flex;}
 #qcd-app.live #chartViewOuter {display:block;}
 #qcd-app #chartViewOuter {display:none; height:100vh; overflow-y:auto;}
@@ -1783,7 +1783,7 @@ function renderEditor(){
   panel.innerHTML = `
     <div class="editor-mode-note"><span class="editor-mode-label">EDITOR</span><span>Stai modificando la chart. Per visualizzarla, passa a <button type="button" id="openChartView">Vedi chart</button>.</span></div>
     <div class="card">
-      <input class="hdr-title" id="titleInput type="text" placeholder="Titolo brano" aria-label="Titolo brano" value="${escapeHtml(chart.title)}">
+      <input class="hdr-title" id="titleInput" type="text" placeholder="Titolo brano" aria-label="Titolo brano" value="${escapeHtml(chart.title)}">
       <input class="hdr-artist" id="artistInput" type="text" placeholder="Artista (opzionale)" aria-label="Artista" value="${escapeHtml(chart.artist||"")}">
       <div class="hdr-row">
         <div class="bpm-box"><label for="bpmInput">BPM</label>
