@@ -73,9 +73,48 @@
 #qcd-app label {font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:4px;}
 #qcd-app a {color:var(--teal);}
 
-#qcd-app #topbar { display:none; position:sticky; top:0; z-index:60; height:var(--topbar-h); background:var(--surface); border-bottom:1px solid var(--border); align-items:center; gap:10px; padding:0 10px; }
-#qcd-app #topbar .tb-title {flex:1; min-width:0; font-weight:700; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-#qcd-app #topbar .tb-title span {color:var(--acid);}
+#qcd-app #topbar{display:flex;position:fixed;inset:0 0 auto;z-index:70;height:64px;background:rgba(15,18,19,.96);border-bottom:1px solid rgba(20,184,166,.2);align-items:center;justify-content:space-between;gap:24px;padding:0 26px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 30px rgba(0,0,0,.2);}
+#qcd-app .tb-brand{display:flex;align-items:center;gap:14px;min-width:0;}
+#qcd-app #topbar .tb-brand>a{display:flex;align-items:center;flex:0 0 auto;}
+#qcd-app #topbar .bo-logo{height:34px;width:auto;display:block;}
+#qcd-app #topbar .tb-title{font-size:18px;font-weight:800;letter-spacing:-.035em;white-space:nowrap;}
+#qcd-app #topbar .tb-title span{color:var(--teal);font-weight:500;}
+#qcd-app #btnMenuToggle{display:none;}
+#qcd-app #viewToggle{position:relative;display:flex;align-items:center;gap:3px;width:244px;height:40px;padding:4px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:#090D0E;box-shadow:inset 0 1px 3px rgba(0,0,0,.35);}
+#qcd-app #viewToggle .vt-pill{position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);border-radius:8px;background:var(--teal);transition:transform .22s ease,background .22s ease;box-shadow:0 2px 8px rgba(20,184,166,.22);}
+#qcd-app #viewToggle[data-pos="chart"] .vt-pill{transform:translateX(100%);background:var(--acid);box-shadow:0 2px 8px rgba(211,255,33,.18);}
+#qcd-app #viewToggle button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;flex:1;height:100%;min-height:0;min-width:0;padding:0 7px;border:0;border-radius:8px;background:transparent;color:#91A5A1;font-size:11px;font-weight:800;letter-spacing:.045em;white-space:nowrap;}
+#qcd-app #viewToggle button.on{color:#071615;}
+#qcd-app #viewToggle button:active{transform:none;}
+#qcd-app #viewToggle .mode-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.65;}
+#qcd-app #appShell{padding-top:64px;}
+#qcd-app #sidebar{height:calc(100vh - 64px);top:64px;}
+#qcd-app #main{height:calc(100vh - 64px);background:radial-gradient(ellipse at 50% 0%,rgba(20,184,166,.055),transparent 58%),var(--bg);}
+#qcd-app #sidebar-top{padding:20px 18px 16px;}
+#qcd-app #sidebar-top h1{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--text-dim);margin:0 0 14px;font-weight:800;}
+#qcd-app #sidebar-top h1>a{display:none;}
+#qcd-app #sidebar-top h1 .app-name{color:var(--text-dim);}
+#qcd-app #editorPanel{padding:28px 28px 36px;max-width:980px;}
+#qcd-app .card{background:linear-gradient(145deg,rgba(23,28,29,.98),rgba(17,21,22,.98));border:1px solid rgba(255,255,255,.065);border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 10px 28px rgba(0,0,0,.12);}
+#qcd-app .editor-mode-note{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:0 2px;color:var(--text-dim);font-size:12px;line-height:1.4;}
+#qcd-app .editor-mode-label{flex:0 0 auto;padding:4px 7px;border:1px solid rgba(20,184,166,.28);border-radius:5px;color:var(--teal);font-size:9px;font-weight:900;letter-spacing:.12em;}
+#qcd-app .editor-mode-note button{display:inline;border:0;background:none;color:var(--teal);padding:0;min-height:0;min-width:0;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;}
+#qcd-app .editor-mode-note button:hover{color:#fff;}
+@container qcd (max-width:899px){
+ #qcd-app #topbar{position:sticky;inset:auto;height:auto;min-height:58px;padding:8px 12px;gap:8px;flex-wrap:wrap;}
+ #qcd-app .tb-brand{gap:8px;flex:1;min-width:0;}
+ #qcd-app #btnMenuToggle{display:block;flex:0 0 38px;width:38px;min-width:38px;height:38px;min-height:38px;padding:0;font-size:18px;}
+ #qcd-app #topbar .bo-logo{height:27px;}
+ #qcd-app #topbar .tb-title{font-size:15px;}
+ #qcd-app #viewToggle{width:100%;height:38px;flex:0 0 100%;}
+ #qcd-app #viewToggle button{font-size:10px;}
+ #qcd-app #appShell{padding-top:0;}
+ #qcd-app #sidebar{height:100vh;top:0;}
+ #qcd-app #main{height:calc(100vh - 104px);}
+ #qcd-app #editorPanel{padding:16px 14px 24px;}
+ #qcd-app .card{padding:15px;border-radius:14px;}
+ #qcd-app .editor-mode-note{font-size:11px;margin-bottom:10px;}
+}
 #qcd-app #appShell {display:flex;}
 #qcd-app #overlay {display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:65;}
 #qcd-app #overlay.show {display:block;}
@@ -334,22 +373,7 @@
   #qcd-app .card {padding:13px;}
 }
 
-/* ===== v2.1: toggle vista (posizione fissa, pill scorrevole) ===== */
-#qcd-app #viewToggle{position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:61; display:flex; width:310px; height:46px; padding:4px; border-radius:13px; background:rgba(21,24,26,.96); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid rgba(20,184,166,.38); box-shadow:0 8px 28px rgba(0,0,0,.32);}
-#qcd-app #viewToggle .vt-pill{position:absolute; top:4px; bottom:4px; left:4px; width:calc((100% - 8px) / 2); border-radius:9px; background:var(--teal); transition:transform .3s cubic-bezier(.4,.1,.2,1);}
-#qcd-app #viewToggle[data-pos="chart"] .vt-pill{transform:translateX(100%); background:var(--acid);}
-#qcd-app #viewToggle button{position:relative; flex:1; height:100%; min-height:0; min-width:0; padding:0 5px; border:none; border-radius:9px; background:transparent; font-size:13px; font-weight:800; letter-spacing:.025em; color:var(--text-dim); transition:color .2s;}
-#qcd-app #viewToggle button.on{color:#04211D;}
-#qcd-app #viewToggle button:active{transform:none;}
-#qcd-app #viewHint{position:fixed; z-index:60; top:61px; left:50%; transform:translateX(-50%); width:min(440px,calc(100vw - 32px)); padding:9px 14px; border:1px solid rgba(20,184,166,.48); border-left:4px solid var(--teal); border-radius:10px; background:rgba(21,24,26,.97); box-shadow:0 8px 24px rgba(0,0,0,.28); color:var(--text); text-align:center; font-size:12px; line-height:1.4;}
-#qcd-app #viewHint strong{display:block; color:var(--teal); font-size:11px; letter-spacing:.09em; margin-bottom:2px;}
-#qcd-app.live #viewHint{display:none;}
-@container qcd (max-width:899px){
-  #qcd-app #viewToggle{left:auto; right:10px; transform:none; width:210px; height:42px; top:6px;}
-  #qcd-app #viewToggle button{font-size:11px;}
-  #qcd-app #viewHint{top:58px; left:10px; transform:none; width:min(390px,calc(100vw - 20px)); text-align:left; padding:7px 10px; font-size:11px;}
-  #qcd-app #topbar .tb-title{margin-right:216px;}
-}
+/* Toggle modalità integrato nella barra superiore. */
 
 /* ===== sezione successiva (metronomo) ===== */
 #qcd-app #chartView .cv-block.next{outline:3px dashed var(--acid); outline-offset:2px;}
@@ -419,20 +443,24 @@
 
 <div id="qcd-app">
 <div id="topbar">
-  <button class="icon-only ghost" id="btnMenuToggle" aria-label="Apri libreria">☰</button>
-  <a href="https://www.batterista.online" target="_blank" rel="noopener" title="www.batterista.online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"></a>
-  <div class="tb-title">QuickChart <span>Drummer</span></div>
+  <div class="tb-brand">
+    <button class="icon-only ghost" id="btnMenuToggle" aria-label="Apri libreria">☰</button>
+    <a href="https://www.batterista.online" target="_blank" rel="noopener" title="Batterista Online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"></a>
+    <div class="tb-title">QuickChart <span>Drummer</span></div>
+  </div>
+  <div id="viewToggle" data-pos="edit" role="group" aria-label="Modalità">
+    <span class="vt-pill"></span>
+    <button data-view="edit" class="on"><span class="mode-dot"></span>MODIFICA</button>
+    <button data-view="chart"><span class="mode-dot"></span>VEDI CHART</button>
+  </div>
 </div>
 
 <div id="overlay"></div>
 
-<div id="viewToggle" data-pos="edit" role="group" aria-label="Modalità"><span class="vt-pill"></span><button data-view="edit" class="on">MODIFICA</button><button data-view="chart">VEDI CHART</button></div>
-<div id="viewHint"><strong>SEI IN MODALITÀ MODIFICA</strong>Qui costruisci e cambi il brano. Per vedere la chart pronta da leggere, seleziona <b>VEDI CHART</b>.</div>
-
 <div id="appShell">
   <div id="sidebar">
     <div id="sidebar-top">
-      <h1><a href="https://www.batterista.online" target="_blank" rel="noopener" title="www.batterista.online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"></a><span class="app-name">QuickChart <span class="drum">Drummer</span> <small class="ver">2.0</small></span></h1>
+      <h1><a href="https://www.batterista.online" target="_blank" rel="noopener" title="www.batterista.online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"></a><span class="app-name">Le tue chart <small class="ver">2.0</small></span></h1>
       <div class="sidebar-new-row">
         <button id="btnNewChart">+ Nuova</button>
         <button id="btnDupChart" title="Crea una copia della chart selezionata">Duplica</button>
@@ -1753,8 +1781,9 @@ function renderEditor(){
   if(!chart){ panel.innerHTML = '<div class="empty-state">Seleziona o crea una chart.</div>'; return; }
 
   panel.innerHTML = `
+    <div class="editor-mode-note"><span class="editor-mode-label">EDITOR</span><span>Stai modificando la chart. Per visualizzarla, passa a <button type="button" id="openChartView">Vedi chart</button>.</span></div>
     <div class="card">
-      <input class="hdr-title" id="titleInput" type="text" placeholder="Titolo brano" aria-label="Titolo brano" value="${escapeHtml(chart.title)}">
+      <input class="hdr-title" id="titleInput type="text" placeholder="Titolo brano" aria-label="Titolo brano" value="${escapeHtml(chart.title)}">
       <input class="hdr-artist" id="artistInput" type="text" placeholder="Artista (opzionale)" aria-label="Artista" value="${escapeHtml(chart.artist||"")}">
       <div class="hdr-row">
         <div class="bpm-box"><label for="bpmInput">BPM</label>
@@ -2908,6 +2937,7 @@ function init(){
   document.getElementById("btnPNGLive").addEventListener("click", exportPNG);
   document.getElementById("btnPDFLive").addEventListener("click", printChart);
   // Interruttore Modifica | La chart (presente in entrambe le viste)
+  document.getElementById("openChartView")?.addEventListener("click", enterLive);
   document.querySelectorAll("#viewToggle button").forEach(b=>b.addEventListener("click", ()=>{
     const isLive = qcdRoot.classList.contains("live");
     if(b.dataset.view === "chart" && !isLive) enterLive();
