@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="QC Drummer">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>html,body{margin:0;background:#0A0B0C;}</style>
 <script>window.QCD_STANDALONE=true;</script>
@@ -104,7 +104,7 @@
 #qcd-app #sidebar-footer {padding:12px 16px; border-top:1px solid var(--border); font-size:11.5px; color:var(--text-dim); text-align:center;}
 
 #qcd-app #main {flex:1; min-width:0; height:100vh; overflow-y:auto;}
-#qcd-app #editorPanel {padding:58px 20px 20px; max-width:900px; margin:0 auto;}
+#qcd-app #editorPanel {padding:108px 20px 20px; max-width:900px; margin:0 auto;}
 #qcd-app .card {background:var(--surface); border:none; border-radius:20px; padding:18px; margin-bottom:16px;}
 #qcd-app .card h2 {margin:0 0 14px 0; font-size:16px; color:var(--text); font-weight:700; display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
 #qcd-app .card h2 small {font-size:12px; font-weight:600; color:var(--text-dim);}
@@ -329,21 +329,26 @@
   #qcd-app #topbar {display:flex;}
   #qcd-app #sidebar {position:fixed; top:0; left:0; z-index:66; height:100vh; transform:translateX(-100%); transition:transform .2s ease; box-shadow:8px 0 24px rgba(0,0,0,.4);}
   #qcd-app #sidebar.open {transform:translateX(0);}
-  #qcd-app #editorPanel {padding:14px;}
+  #qcd-app #editorPanel {padding:70px 14px 20px;}
   #qcd-app .view-bar {padding:10px 14px 6px;}
   #qcd-app .card {padding:13px;}
 }
 
 /* ===== v2.1: toggle vista (posizione fissa, pill scorrevole) ===== */
-#qcd-app #viewToggle{position:fixed; top:9px; left:50%; transform:translateX(-50%); z-index:61; display:flex; width:164px; height:34px; padding:3px; border-radius:999px; background:rgba(21,24,26,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border:1px solid var(--border);}
-#qcd-app #viewToggle .vt-pill{position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px) / 2); border-radius:999px; background:var(--teal); transition:transform .3s cubic-bezier(.4,.1,.2,1);}
-#qcd-app #viewToggle[data-pos="chart"] .vt-pill{transform:translateX(100%);}
-#qcd-app #viewToggle button{position:relative; flex:1; height:100%; min-height:0; min-width:0; padding:0; border:none; border-radius:999px; background:transparent; font-size:12.5px; font-weight:700; color:var(--text-dim); transition:color .2s;}
+#qcd-app #viewToggle{position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:61; display:flex; width:310px; height:46px; padding:4px; border-radius:13px; background:rgba(21,24,26,.96); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid rgba(20,184,166,.38); box-shadow:0 8px 28px rgba(0,0,0,.32);}
+#qcd-app #viewToggle .vt-pill{position:absolute; top:4px; bottom:4px; left:4px; width:calc((100% - 8px) / 2); border-radius:9px; background:var(--teal); transition:transform .3s cubic-bezier(.4,.1,.2,1);}
+#qcd-app #viewToggle[data-pos="chart"] .vt-pill{transform:translateX(100%); background:var(--acid);}
+#qcd-app #viewToggle button{position:relative; flex:1; height:100%; min-height:0; min-width:0; padding:0 5px; border:none; border-radius:9px; background:transparent; font-size:13px; font-weight:800; letter-spacing:.025em; color:var(--text-dim); transition:color .2s;}
 #qcd-app #viewToggle button.on{color:#04211D;}
 #qcd-app #viewToggle button:active{transform:none;}
+#qcd-app #viewHint{position:fixed; z-index:60; top:61px; left:50%; transform:translateX(-50%); width:min(440px,calc(100vw - 32px)); padding:9px 14px; border:1px solid rgba(20,184,166,.48); border-left:4px solid var(--teal); border-radius:10px; background:rgba(21,24,26,.97); box-shadow:0 8px 24px rgba(0,0,0,.28); color:var(--text); text-align:center; font-size:12px; line-height:1.4;}
+#qcd-app #viewHint strong{display:block; color:var(--teal); font-size:11px; letter-spacing:.09em; margin-bottom:2px;}
+#qcd-app.live #viewHint{display:none;}
 @container qcd (max-width:899px){
-  #qcd-app #viewToggle{left:auto; right:10px; transform:none; width:148px;}
-  #qcd-app #topbar .tb-title{margin-right:156px;}
+  #qcd-app #viewToggle{left:auto; right:10px; transform:none; width:210px; height:42px; top:6px;}
+  #qcd-app #viewToggle button{font-size:11px;}
+  #qcd-app #viewHint{top:58px; left:10px; transform:none; width:min(390px,calc(100vw - 20px)); text-align:left; padding:7px 10px; font-size:11px;}
+  #qcd-app #topbar .tb-title{margin-right:216px;}
 }
 
 /* ===== sezione successiva (metronomo) ===== */
@@ -373,7 +378,7 @@
 /* ===== interfaccia compatta ===== */
 #qcd-app.ui-sm .card{padding:12px; border-radius:16px; margin-bottom:12px;}
 #qcd-app.ui-sm .card h2{font-size:14px; margin-bottom:10px;}
-#qcd-app.ui-sm #editorPanel{padding:54px 12px 14px;}
+#qcd-app.ui-sm #editorPanel{padding:70px 12px 14px;}
 #qcd-app.ui-sm .hdr-title{font-size:20px; min-height:40px;}
 #qcd-app.ui-sm .hdr-artist{font-size:13px; min-height:32px;}
 #qcd-app.ui-sm .hdr-row{margin-top:10px; gap:8px;}
@@ -406,7 +411,7 @@
 #qcd-app.ui-sm #btnExitLive{min-height:38px; padding:0 12px; font-size:14px;}
 #qcd-app.ui-sm #liveNav button{min-height:38px; min-width:38px; font-size:24px;}
 #qcd-app.ui-sm #liveNav .nav-label{min-width:60px; max-width:130px; font-size:12.5px;}
-@container qcd (max-width:899px){ #qcd-app.ui-sm #editorPanel{padding:12px;} }
+@container qcd (max-width:899px){ #qcd-app.ui-sm #editorPanel{padding:70px 12px 14px;} }
 @media print{ #qcd-app #viewToggle{display:none !important;} }
 #qcd-app #backupInfo{padding:8px 14px 0; font-size:11.5px; line-height:1.35; color:var(--text-dim); border-top:1px solid var(--border);}
 #qcd-app #backupInfo.stale{color:var(--acid);}
@@ -415,18 +420,19 @@
 <div id="qcd-app">
 <div id="topbar">
   <button class="icon-only ghost" id="btnMenuToggle" aria-label="Apri libreria">☰</button>
-  <a href="https://www.batterista.online" target="_blank" rel="noopener" title="www.batterista.online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/67bdd0ad73993_BO_logo_2022_transp.png" alt="Batterista Online"></a>
+  <a href="https://www.batterista.online" target="_blank" rel="noopener" title="www.batterista.online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"></a>
   <div class="tb-title">QuickChart <span>Drummer</span></div>
 </div>
 
 <div id="overlay"></div>
 
-<div id="viewToggle" data-pos="edit" role="group" aria-label="Vista"><span class="vt-pill"></span><button data-view="edit" class="on">Modifica</button><button data-view="chart">Chart</button></div>
+<div id="viewToggle" data-pos="edit" role="group" aria-label="Modalità"><span class="vt-pill"></span><button data-view="edit" class="on">MODIFICA</button><button data-view="chart">VEDI CHART</button></div>
+<div id="viewHint"><strong>SEI IN MODALITÀ MODIFICA</strong>Qui costruisci e cambi il brano. Per vedere la chart pronta da leggere, seleziona <b>VEDI CHART</b>.</div>
 
 <div id="appShell">
   <div id="sidebar">
     <div id="sidebar-top">
-      <h1><a href="https://www.batterista.online" target="_blank" rel="noopener" title="www.batterista.online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/67bdd0ad73993_BO_logo_2022_transp.png" alt="Batterista Online"></a><span class="app-name">QuickChart <span class="drum">Drummer</span> <small class="ver">2.0</small></span></h1>
+      <h1><a href="https://www.batterista.online" target="_blank" rel="noopener" title="www.batterista.online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"></a><span class="app-name">QuickChart <span class="drum">Drummer</span> <small class="ver">2.0</small></span></h1>
       <div class="sidebar-new-row">
         <button id="btnNewChart">+ Nuova</button>
         <button id="btnDupChart" title="Crea una copia della chart selezionata">Duplica</button>
@@ -442,7 +448,7 @@
       <div class="seg ui-seg" style="grid-column:1/-1;"><button data-ui="sm">Compatta</button><button data-ui="md">Standard</button></div>
     </div>
     <div id="sidebar-footer">
-      Prodotto da <a href="https://www.batterista.online" target="_blank" style="color:var(--teal); text-decoration:none; font-weight:bold;">www.batterista.online</a>
+      QuickChart - uno strumento gratuito prodotto da <a href="https://www.batterista.online" target="_blank" style="color:var(--teal); text-decoration:none; font-weight:bold;">Batterista Online</a>
     </div>
   </div>
 
@@ -2293,7 +2299,7 @@ function updateChartView(){
   if(btnPl) btnPl.style.display = showMain ? "" : "none";
   cv.classList.toggle("has-current", !!(liveCurrentId || liveNextId));
   cv.innerHTML = `
-    <a href="https://www.batterista.online" target="_blank" rel="noopener" title="www.batterista.online" style="display:block; width:fit-content; margin:0 auto;"><img class="cv-brand-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/67bdd0ad73993_BO_logo_2022_transp.png" alt="Batterista Online"></a>
+    <a href="https://www.batterista.online" target="_blank" rel="noopener" title="www.batterista.online" style="display:block; width:fit-content; margin:0 auto;"><img class="cv-brand-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"></a>
     <div class="cv-header">
       <div>
         <div class="cv-title">${escapeHtml(chart.title || "Senza titolo")}</div>
@@ -2815,7 +2821,7 @@ function cacheLogo(){
   let has = null;
   try{ has = localStorage.getItem("qcd_logo"); }catch(e){}
   if(has || !navigator.onLine) return;
-  fetch("https://d1yei2z3i6k35z.cloudfront.net/11429636/67bdd0ad73993_BO_logo_2022_transp.png", {mode:"cors"}).then(r=>r.blob()).then(bl=>{
+  fetch("https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png", {mode:"cors"}).then(r=>r.blob()).then(bl=>{
     const fr = new FileReader();
     fr.onload = ()=>{ try{ localStorage.setItem("qcd_logo", fr.result); }catch(e){} applyLogo(); };
     fr.readAsDataURL(bl);
@@ -2825,7 +2831,7 @@ function cacheLogo(){
 function setupPWA(){
   if(window.QCD_STANDALONE) return;
   try{
-    const iconUrl = "https://d1yei2z3i6k35z.cloudfront.net/11429636/67bdd0ad73993_BO_logo_2022_transp.png";
+    const iconUrl = "https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png";
     const manifest = {
       name: "QuickChart Drummer",
       short_name: "QC Drummer",
