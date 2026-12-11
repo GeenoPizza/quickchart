@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>QuickChart Drummer</title>
-<meta name="theme-color" content="#0A0B0C">
+<title>QuickChart | Batterista Online</title>
+<meta name="theme-color" content="#0b0d0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="QC Drummer">
+<meta name="apple-mobile-web-app-title" content="QuickChart">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
@@ -482,14 +482,110 @@
  #qcd-app .card{padding:15px;border-radius:14px;}
  #qcd-app .editor-mode-note{font-size:11px;margin-bottom:10px;}
 }
+
+/* ===== QuickChart visual system: inLoop / inStem family ===== */
+#qcd-app{
+  --bg:#0b0d0e;
+  --surface:rgba(255,255,255,.05);
+  --surface-2:rgba(255,255,255,.035);
+  --border:rgba(255,255,255,.10);
+  --teal:#5dda9d;
+  --acid:#5f8dff;
+  --text:#e8e8e8;
+  --text-dim:#a3a3a3;
+  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:radial-gradient(ellipse at 50% -15%,rgba(93,218,157,.07),transparent 52%),var(--bg);
+}
+#qcd-app #topbar{
+  height:64px;padding:0 22px;gap:18px;
+  background:rgba(11,13,14,.94);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 8px 30px rgba(0,0,0,.22);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+#qcd-app .tb-brand{gap:12px;}
+#qcd-app #topbar .bo-logo{height:36px;}
+#qcd-app #topbar .tb-title{font-size:25px;font-weight:700;letter-spacing:-.055em;color:#f7f9fc;}
+#qcd-app #btnMenuToggle{
+  display:flex;align-items:center;justify-content:center;flex:0 0 40px;
+  width:40px;height:40px;min-width:40px;min-height:40px;
+  padding:0;border:1px solid var(--border);border-radius:12px;
+  background:rgba(255,255,255,.055);color:#d8e0df;font-size:19px;
+}
+#qcd-app #btnMenuToggle:hover{background:rgba(255,255,255,.11);border-color:rgba(93,218,157,.4);}
+#qcd-app #viewToggle{
+  width:244px;height:40px;border:1px solid var(--border);
+  border-radius:13px;background:rgba(255,255,255,.055);box-shadow:none;
+}
+#qcd-app #viewToggle .vt-pill{border-radius:9px;background:linear-gradient(110deg,#3a9d7a,#5dda9d);box-shadow:0 2px 12px rgba(93,218,157,.18);}
+#qcd-app #viewToggle[data-pos="chart"] .vt-pill{background:linear-gradient(110deg,#4778db,#5f8dff);box-shadow:0 2px 12px rgba(95,141,255,.2);}
+#qcd-app #viewToggle button{font-size:11px;letter-spacing:.035em;}
+#qcd-app #viewToggle button.on{color:#08120e;}
+#qcd-app #appShell{padding-top:64px;display:block;}
+#qcd-app #main{
+  width:100%;height:calc(100vh - 64px);overflow-y:auto;
+  background:radial-gradient(ellipse at 50% 0%,rgba(93,218,157,.045),transparent 55%),var(--bg);
+}
+#qcd-app #sidebar{
+  position:fixed;z-index:66;left:0;top:64px;
+  width:min(320px,calc(100vw - 54px));min-width:0;
+  height:calc(100vh - 64px);transform:translateX(-105%);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1);
+  background:rgba(17,20,22,.98);border:1px solid var(--border);
+  border-left:0;border-radius:0 18px 18px 0;
+  box-shadow:16px 0 50px rgba(0,0,0,.42);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+#qcd-app #sidebar.open{transform:translateX(0);}
+#qcd-app #overlay{z-index:65;top:64px;background:rgba(0,0,0,.58);backdrop-filter:blur(2px);}
+#qcd-app #sidebar-top{padding:20px 18px 16px;border-bottom:1px solid var(--border);}
+#qcd-app #sidebar-top h1{font-size:12px;letter-spacing:.14em;color:#a3a3a3;}
+#qcd-app #sidebar-footer{border-top:1px solid var(--border);}
+#qcd-app #editorPanel{padding:30px 28px 42px;max-width:1060px;}
+#qcd-app .card{
+  background:rgba(255,255,255,.045);border:1px solid var(--border);
+  border-radius:20px;padding:20px 22px;margin-bottom:14px;
+  box-shadow:0 8px 28px rgba(0,0,0,.16);
+}
+#qcd-app .card h2{font-size:16px;font-weight:700;}
+#qcd-app input,#qcd-app select,#qcd-app textarea{
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);
+  border-radius:12px;color:#e8e8e8;
+}
+#qcd-app button{border-radius:11px;}
+#qcd-app button.primary{background:linear-gradient(110deg,#3a9d7a,#5dda9d);border-color:#5dda9d;color:#07130e;}
+#qcd-app button.acid{background:linear-gradient(110deg,#4778db,#5f8dff);border-color:#5f8dff;color:#07101f;}
+#qcd-app .measure-block{border-radius:12px;background:rgba(255,255,255,.025);}
+#qcd-app .editor-mode-note{color:#a3a3a3;}
+@media(max-width:600px){
+  #qcd-app #topbar{height:58px;padding:0 10px;gap:8px;}
+  #qcd-app .tb-brand{gap:8px;flex:1;min-width:0;}
+  #qcd-app #topbar .bo-logo{height:29px;}
+  #qcd-app #topbar .tb-title{font-size:20px;}
+  #qcd-app #btnMenuToggle{width:36px;height:36px;min-width:36px;min-height:36px;flex-basis:36px;}
+  #qcd-app #viewToggle{width:150px;flex:0 0 150px;height:36px;}
+  #qcd-app #viewToggle button{font-size:9px;gap:4px;padding:0 3px;}
+  #qcd-app #appShell{padding-top:58px;}
+  #qcd-app #main{height:calc(100vh - 58px);}
+  #qcd-app #sidebar{top:58px;height:calc(100vh - 58px);}
+  #qcd-app #overlay{top:58px;}
+  #qcd-app #editorPanel{padding:18px 12px 30px;}
+  #qcd-app .card{padding:15px;border-radius:17px;}
+}
+@media(max-width:360px){
+  #qcd-app #topbar .bo-logo{display:none;}
+  #qcd-app #viewToggle{width:142px;flex-basis:142px;}
+  #qcd-app #topbar .tb-title{font-size:18px;}
+}
+
 </style>
 
 <div id="qcd-app">
 <div id="topbar">
   <div class="tb-brand">
-    <button class="icon-only ghost" id="btnMenuToggle" aria-label="Apri libreria">☰</button>
+    <button class="icon-only ghost" id="btnMenuToggle" aria-label="Apri libreria" aria-expanded="false">☰</button>
     <a href="https://www.batterista.online" target="_blank" rel="noopener" title="Batterista Online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"></a>
-    <div class="tb-title">QuickChart <span>Drummer</span></div>
+    <div class="tb-title">QuickChart</div>
   </div>
   <div id="viewToggle" data-pos="edit" role="group" aria-label="Modalità">
     <span class="vt-pill"></span>
@@ -1754,8 +1850,9 @@ function armConfirmDelete(btn, onConfirm){
 }
 
 /* ============================ SIDEBAR (mobile drawer) ============================ */
-function openSidebar(){ document.getElementById("sidebar").classList.add("open"); document.getElementById("overlay").classList.add("show"); }
-function closeSidebar(){ document.getElementById("sidebar").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); }
+function openSidebar(){ document.getElementById("sidebar").classList.add("open"); document.getElementById("overlay").classList.add("show"); document.getElementById("btnMenuToggle").setAttribute("aria-expanded","true"); }
+function closeSidebar(){ document.getElementById("sidebar").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); document.getElementById("btnMenuToggle").setAttribute("aria-expanded","false"); }
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSidebar(); });
 
 /* ============================ RENDER: SIDEBAR ============================ */
 function moveChart(id, dir){
@@ -2960,7 +3057,7 @@ function init(){
   document.getElementById("btnPrevChart").addEventListener("click", ()=>navigateChart(-1));
   document.getElementById("btnNextChart").addEventListener("click", ()=>navigateChart(1));
 
-  document.getElementById("btnMenuToggle").addEventListener("click", openSidebar);
+  document.getElementById("btnMenuToggle").addEventListener("click", ()=>{ const isOpen=document.getElementById("sidebar").classList.contains("open"); isOpen ? closeSidebar() : openSidebar(); });
   document.getElementById("overlay").addEventListener("click", closeSidebar);
 
   document.getElementById("btnNewChart").addEventListener("click", ()=>{
