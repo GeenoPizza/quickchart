@@ -2637,7 +2637,7 @@ async function exportJSON(){
   try{
     const file = new File([dataStr], fname, {type:"application/json"});
     if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
-      await navigator.share({files:[file], title:"QuickChart Drummer - SetList"});
+      await navigator.share({files:[file], title:"QuickChart - SetList"});
       done = true;
     }
   }catch(err){
@@ -3002,8 +3002,8 @@ function setupPWA(){
   try{
     const iconUrl = "https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png";
     const manifest = {
-      name: "QuickChart Drummer",
-      short_name: "QC Drummer",
+      name: "QuickChart",
+      short_name: "QuickChart",
       start_url: window.location.href,
       display: "standalone",
       background_color: "#0A0B0C",
@@ -3028,7 +3028,7 @@ function setupPWA(){
     ensureMeta("apple-mobile-web-app-capable", "yes");
     ensureMeta("mobile-web-app-capable", "yes");
     ensureMeta("apple-mobile-web-app-status-bar-style", "black-translucent");
-    ensureMeta("apple-mobile-web-app-title", "QC Drummer");
+    ensureMeta("apple-mobile-web-app-title", "QuickChart");
 
     let touchIcon = document.querySelector('link[rel="apple-touch-icon"]');
     if(!touchIcon){ touchIcon = document.createElement("link"); touchIcon.rel = "apple-touch-icon"; document.head.appendChild(touchIcon); }
