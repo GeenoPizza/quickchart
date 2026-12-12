@@ -536,17 +536,19 @@
 
 /* ===== QuickChart visual system: inLoop / inStem family ===== */
 #qcd-app{
-  --bg:#0b0d0e;
+  --bg:#101216;
   --surface:rgba(255,255,255,.05);
   --surface-2:rgba(255,255,255,.035);
   --border:rgba(255,255,255,.10);
-  --teal:#5dda9d;
-  --acid:#5f8dff;
+  --teal:#35e0c1;
+  --acid:#49a8ff;
   --text:#e8e8e8;
   --text-dim:#a3a3a3;
   font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  background:radial-gradient(ellipse at 50% -15%,rgba(93,218,157,.07),transparent 52%),var(--bg);
+  background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.18),transparent 54%),var(--bg);
 }
+html,body,#qcd-app{min-height:100%;background:#101216;}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.18),transparent 54%),#101216!important;}
 #qcd-app #topbar{
   height:64px;padding:0 22px;gap:18px;
   background:rgba(11,13,14,.94);
@@ -563,19 +565,19 @@
   padding:0;border:1px solid var(--border);border-radius:12px;
   background:rgba(255,255,255,.055);color:#d8e0df;font-size:19px;
 }
-#qcd-app #btnMenuToggle:hover{background:rgba(255,255,255,.11);border-color:rgba(93,218,157,.4);}
+#qcd-app #btnMenuToggle:hover{background:rgba(255,255,255,.11);border-color:rgba(53,224,193,.4);}
 #qcd-app #viewToggle{
   width:244px;height:40px;border:1px solid var(--border);
   border-radius:13px;background:rgba(255,255,255,.055);box-shadow:none;
 }
-#qcd-app #viewToggle .vt-pill{border-radius:9px;background:linear-gradient(110deg,#3a9d7a,#5dda9d);box-shadow:0 2px 12px rgba(93,218,157,.18);}
+#qcd-app #viewToggle .vt-pill{border-radius:9px;background:linear-gradient(110deg,#168f83,#35e0c1);box-shadow:0 2px 12px rgba(53,224,193,.18);}
 #qcd-app #viewToggle[data-pos="chart"] .vt-pill{background:linear-gradient(110deg,#4778db,#5f8dff);box-shadow:0 2px 12px rgba(95,141,255,.2);}
 #qcd-app #viewToggle button{font-size:11px;letter-spacing:.035em;}
-#qcd-app #viewToggle button.on{color:#08120e;}
+#qcd-app #viewToggle button.on{color:#071615;}
 #qcd-app #appShell{padding-top:64px;display:block;}
 #qcd-app #main{
   width:100%;height:calc(100vh - 64px);overflow-y:auto;
-  background:radial-gradient(ellipse at 50% 0%,rgba(93,218,157,.045),transparent 55%),var(--bg);
+  background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.13),transparent 54%),var(--bg);
 }
 #qcd-app #sidebar{
   position:fixed;z-index:66;left:0;top:64px;
