@@ -34,6 +34,10 @@
   #qcd-app #liveBar{z-index:60;}
 }
 
+/* Keep the drawer mounted and accessible while the chart is in live mode. */
+#qcd-app.live #appShell{display:block;position:static;height:0;padding:0;overflow:visible;}
+#qcd-app.live #main{display:none;}
+
 </style>
 <script>window.QCD_STANDALONE=true;</script>
 <script src="vendor/vexflow-min.js"></script>
