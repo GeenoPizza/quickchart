@@ -1968,7 +1968,7 @@ function renderSidebar(){
 function renderEditor(){
   const chart = getCurrentChart();
   const panel = document.getElementById("editorPanel");
-  document.querySelector("#topbar .tb-title").textContent = "QuickChart";
+  // Il brand QuickChart resta fisso nella topbar, indipendentemente dal brano selezionato.
   if(!chart){ panel.innerHTML = '<div class="empty-state">Seleziona o crea una chart.</div>'; return; }
 
   panel.innerHTML = `
