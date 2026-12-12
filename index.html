@@ -12,7 +12,29 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
 <link rel="apple-touch-icon" href="icon-192.png">
-<style>html,body{margin:0;background:#0A0B0C;}</style>
+<style>html,body{margin:0;background:#0A0B0C;}/* ===== QuickChart visual alignment: inLoop / inStem ===== */
+#qcd-app{
+  --bg:#101216;
+  --surface:rgba(255,255,255,.055);
+  --surface-2:rgba(255,255,255,.035);
+  --border:rgba(255,255,255,.105);
+  --teal:#35e0c1;
+  --acid:#49a8ff;
+  background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.18),transparent 54%),#101216;
+}
+#qcd-app #main{background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.13),transparent 54%),var(--bg);}
+#qcd-app #topbar{background:rgba(16,18,22,.94);}
+#qcd-app #chartView{padding-top:86px;}
+#qcd-app #liveBar{z-index:60;}
+#qcd-app #btnMenuToggleLive{display:inline-flex;align-items:center;justify-content:center;min-width:40px;width:40px;height:40px;padding:0;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.055);color:#d8e0df;font-size:19px;}
+#qcd-app #btnMenuToggleLive:hover{background:rgba(255,255,255,.11);border-color:rgba(53,224,193,.4);}
+#qcd-app .metro-ci span{white-space:nowrap;}
+@media(max-width:600px){
+  #qcd-app #chartView{padding-top:82px;}
+  #qcd-app #liveBar{z-index:60;}
+}
+
+</style>
 <script>window.QCD_STANDALONE=true;</script>
 <script src="vendor/vexflow-min.js"></script>
 <script src="vendor/html2canvas.min.js"></script>
@@ -197,7 +219,7 @@
 #qcd-app .step-btn[data-lane="floortom"].on {background:#D9A441; border-color:#D9A441;}
 #qcd-app .step-btn.playing-step {box-shadow:0 0 0 2px var(--acid) inset; border-color:var(--acid);}
 #qcd-app .count-row {margin-bottom:2px;}
-#qcd-app #editorPanel.no-counts .count-row {display:none;}
+
 #qcd-app .cnt-cell {display:block; width:32px; min-width:32px; flex-shrink:0; text-align:center; font-size:10.5px; line-height:14px; color:var(--text-dim);}
 #qcd-app .cnt-cell.strong {color:var(--text); font-weight:700;}
 #qcd-app .cnt-cell.beat-end {margin-right:9px;}
@@ -268,14 +290,14 @@
 #qcd-app .block-mini {border-top:1px dashed rgba(255,255,255,.3); padding-top:10px;}
 
 /* live mode / chart view */
-#qcd-app #liveBar { position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top:1px solid var(--border); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); display:none; align-items:center; justify-content:space-between; gap:10px 14px; flex-wrap:wrap; z-index:70; }
+#qcd-app #liveBar { position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top:1px solid var(--border); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); display:none; align-items:center; justify-content:space-between; gap:10px 14px; flex-wrap:wrap; z-index:60; }
 #qcd-app #liveBar .live-actions {display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
 #qcd-app #btnExitLive {min-height:48px; padding:0 18px; font-size:15px; font-weight:700;}
 #qcd-app.live #appShell {display:none;}
 #qcd-app.live #liveBar {display:flex;}
 #qcd-app.live #chartViewOuter {display:block;}
 #qcd-app #chartViewOuter {display:none; height:100vh; overflow-y:auto;}
-#qcd-app #chartView {padding:58px 20px 200px; max-width:960px; margin:0 auto; background:var(--bg);}
+#qcd-app #chartView {padding:86px 20px 200px; max-width:960px; margin:0 auto; background:var(--bg);}
 #qcd-app .cv-header {display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid var(--border); padding-bottom:14px; margin-bottom:14px; gap:16px; flex-wrap:wrap;}
 #qcd-app .cv-title {font-size:26px; font-weight:800; margin:0;}
 #qcd-app .cv-artist {font-size:15px; font-weight:600; color:var(--text-dim); margin-top:2px;}
@@ -599,7 +621,7 @@
 <div id="appShell">
   <div id="sidebar">
     <div id="sidebar-top">
-      <h1><a href="https://www.batterista.online" target="_blank" rel="noopener" title="www.batterista.online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"></a><span class="app-name">Le tue chart <small class="ver">2.0</small></span></h1>
+      <h1><a href="https://www.batterista.online" target="_blank" rel="noopener" title="www.batterista.online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"></a><span class="app-name">Le tue chart</span></h1>
       <div class="sidebar-new-row">
         <button id="btnNewChart">+ Nuova</button>
         <button id="btnDupChart" title="Crea una copia della chart selezionata">Duplica</button>
@@ -628,6 +650,7 @@
 
 <div id="liveBar">
   <div class="live-left">
+    <button class="icon-only ghost" id="btnMenuToggleLive" aria-label="Apri libreria" aria-expanded="false">☰</button>
     <button class="danger" id="btnExitLive">× Esci</button>
     <div id="liveNav">
       <button id="btnPrevChart" title="Brano precedente" aria-label="Brano precedente">‹</button>
@@ -639,7 +662,7 @@
     <button id="btnPlayLive" class="small play-btn" title="Ascolta il Main Groove">Groove</button>
     <div class="metro-ctl">
       <button id="btnMetro" class="small play-btn" title="Metronomo che segue la chart">Metronomo</button>
-      <div class="metro-ci" title="Battute di attacco prima dell'inizio"><span>Attacco</span><button id="ciMinus" aria-label="Meno battute di attacco">−</button><b id="ciVal">1</b><button id="ciPlus" aria-label="Più battute di attacco">+</button></div>
+      <div class="metro-ci" title="Battute di count-in prima dell'inizio"><span>Battute di count-in</span><button id="ciMinus" aria-label="Meno battute di count-in">−</button><b id="ciVal">1</b><button id="ciPlus" aria-label="Più battute di count-in">+</button></div>
       <span id="metroInfo"></span>
     </div>
   </div>
@@ -1850,8 +1873,8 @@ function armConfirmDelete(btn, onConfirm){
 }
 
 /* ============================ SIDEBAR (mobile drawer) ============================ */
-function openSidebar(){ document.getElementById("sidebar").classList.add("open"); document.getElementById("overlay").classList.add("show"); document.getElementById("btnMenuToggle").setAttribute("aria-expanded","true"); }
-function closeSidebar(){ document.getElementById("sidebar").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); document.getElementById("btnMenuToggle").setAttribute("aria-expanded","false"); }
+function openSidebar(){ document.getElementById("sidebar").classList.add("open"); document.getElementById("overlay").classList.add("show"); document.getElementById("btnMenuToggle").setAttribute("aria-expanded","true"); const liveBtn=document.getElementById("btnMenuToggleLive"); if(liveBtn) liveBtn.setAttribute("aria-expanded","true"); }
+function closeSidebar(){ document.getElementById("sidebar").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); document.getElementById("btnMenuToggle").setAttribute("aria-expanded","false"); const liveBtn=document.getElementById("btnMenuToggleLive"); if(liveBtn) liveBtn.setAttribute("aria-expanded","false"); }
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSidebar(); });
 
 /* ============================ RENDER: SIDEBAR ============================ */
@@ -1917,7 +1940,7 @@ function renderSidebar(){
 function renderEditor(){
   const chart = getCurrentChart();
   const panel = document.getElementById("editorPanel");
-  document.querySelector("#topbar .tb-title").innerHTML = chart ? escapeHtml(chart.title) : `QuickChart <span>Drummer</span>`;
+  document.querySelector("#topbar .tb-title").textContent = "QuickChart";
   if(!chart){ panel.innerHTML = '<div class="empty-state">Seleziona o crea una chart.</div>'; return; }
 
   panel.innerHTML = `
@@ -1949,7 +1972,7 @@ function renderEditor(){
     </div>
 
     <div class="card">
-      <h2>Main Groove <button class="small" id="btnCounts" title="Mostra o nascondi il conteggio sopra la griglia">Conteggio</button></h2>
+      <h2>Main Groove</h2>
       <div id="mainGrooveHost"></div>
     </div>
 
@@ -1967,18 +1990,9 @@ function renderEditor(){
     </div>
   `;
 
-  try{ panel.classList.toggle("no-counts", localStorage.getItem("qcd_counts") === "off"); }catch(e){}
-  const btnCounts = document.getElementById("btnCounts");
-  const syncCounts = ()=> btnCounts.classList.toggle("on", !panel.classList.contains("no-counts"));
-  syncCounts();
-  btnCounts.addEventListener("click", ()=>{
-    panel.classList.toggle("no-counts");
-    try{ localStorage.setItem("qcd_counts", panel.classList.contains("no-counts") ? "off" : "on"); }catch(e){}
-    syncCounts();
-  });
+  panel.classList.remove("no-counts");
   document.getElementById("titleInput").addEventListener("input", (e)=>{
     chart.title = e.target.value; saveState(); renderSidebar();
-    document.querySelector("#topbar .tb-title").textContent = chart.title;
     updateChartView();
   });
   document.getElementById("artistInput").addEventListener("input", (e)=>{
@@ -3057,7 +3071,9 @@ function init(){
   document.getElementById("btnPrevChart").addEventListener("click", ()=>navigateChart(-1));
   document.getElementById("btnNextChart").addEventListener("click", ()=>navigateChart(1));
 
-  document.getElementById("btnMenuToggle").addEventListener("click", ()=>{ const isOpen=document.getElementById("sidebar").classList.contains("open"); isOpen ? closeSidebar() : openSidebar(); });
+  const toggleSidebar=()=>{ const isOpen=document.getElementById("sidebar").classList.contains("open"); isOpen ? closeSidebar() : openSidebar(); };
+  document.getElementById("btnMenuToggle").addEventListener("click", toggleSidebar);
+  document.getElementById("btnMenuToggleLive").addEventListener("click", toggleSidebar);
   document.getElementById("overlay").addEventListener("click", closeSidebar);
 
   document.getElementById("btnNewChart").addEventListener("click", ()=>{
