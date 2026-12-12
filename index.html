@@ -38,6 +38,31 @@
 #qcd-app.live #appShell{display:block;position:static;height:0;padding:0;overflow:visible;}
 #qcd-app.live #main{display:none;}
 
+/* Final header + live drawer corrections */
+#qcd-app #topbar{position:relative;justify-content:flex-end;}
+#qcd-app #btnMenuToggle{position:absolute;left:22px;top:50%;transform:translateY(-50%);z-index:2;}
+#qcd-app .tb-brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);gap:10px;justify-content:center;white-space:nowrap;}
+#qcd-app #topbar .tb-title{display:flex;gap:3px;align-items:baseline;font-size:25px;letter-spacing:-.055em;}
+#qcd-app #topbar .tb-title .qc-quick{font-weight:400;color:#f5f7fb;}
+#qcd-app #topbar .tb-title .qc-chart{font-weight:800;color:var(--teal);}
+#qcd-app #viewToggle{margin-left:auto;}
+#qcd-app.live #appShell{display:block !important;position:static;height:0;padding:0;overflow:visible;}
+#qcd-app.live #main{display:none !important;}
+#qcd-app.live #sidebar{display:block !important;}
+#qcd-app.live #overlay{z-index:65;}
+@media(max-width:600px){
+ #qcd-app #topbar{position:relative;min-height:58px;height:58px;flex-wrap:nowrap;padding:0 10px;}
+ #qcd-app #btnMenuToggle{left:10px;top:50%;transform:translateY(-50%);}
+ #qcd-app .tb-brand{left:50%;top:50%;transform:translate(-50%,-50%);gap:6px;}
+ #qcd-app #topbar .bo-logo{height:27px;}
+ #qcd-app #topbar .tb-title{font-size:19px;}
+ #qcd-app #viewToggle{margin-left:auto;}
+}
+@media(max-width:360px){
+ #qcd-app .tb-brand{gap:4px;}
+ #qcd-app #topbar .tb-title{font-size:17px;}
+}
+
 </style>
 <script>window.QCD_STANDALONE=true;</script>
 <script src="vendor/vexflow-min.js"></script>
@@ -608,10 +633,10 @@
 
 <div id="qcd-app">
 <div id="topbar">
+  <button class="icon-only ghost" id="btnMenuToggle" aria-label="Apri libreria" aria-expanded="false">☰</button>
   <div class="tb-brand">
-    <button class="icon-only ghost" id="btnMenuToggle" aria-label="Apri libreria" aria-expanded="false">☰</button>
     <a href="https://www.batterista.online" target="_blank" rel="noopener" title="Batterista Online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"></a>
-    <div class="tb-title">QuickChart</div>
+    <div class="tb-title"><span class="qc-quick">Quick</span><span class="qc-chart">Chart</span></div>
   </div>
   <div id="viewToggle" data-pos="edit" role="group" aria-label="Modalità">
     <span class="vt-pill"></span>
@@ -654,7 +679,6 @@
 
 <div id="liveBar">
   <div class="live-left">
-    <button class="icon-only ghost" id="btnMenuToggleLive" aria-label="Apri libreria" aria-expanded="false">☰</button>
     <button class="danger" id="btnExitLive">× Esci</button>
     <div id="liveNav">
       <button id="btnPrevChart" title="Brano precedente" aria-label="Brano precedente">‹</button>
@@ -1877,8 +1901,8 @@ function armConfirmDelete(btn, onConfirm){
 }
 
 /* ============================ SIDEBAR (mobile drawer) ============================ */
-function openSidebar(){ document.getElementById("sidebar").classList.add("open"); document.getElementById("overlay").classList.add("show"); document.getElementById("btnMenuToggle").setAttribute("aria-expanded","true"); const liveBtn=document.getElementById("btnMenuToggleLive"); if(liveBtn) liveBtn.setAttribute("aria-expanded","true"); }
-function closeSidebar(){ document.getElementById("sidebar").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); document.getElementById("btnMenuToggle").setAttribute("aria-expanded","false"); const liveBtn=document.getElementById("btnMenuToggleLive"); if(liveBtn) liveBtn.setAttribute("aria-expanded","false"); }
+function openSidebar(){ document.getElementById("sidebar").classList.add("open"); document.getElementById("overlay").classList.add("show"); document.getElementById("btnMenuToggle").setAttribute("aria-expanded","true"); }
+function closeSidebar(){ document.getElementById("sidebar").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); document.getElementById("btnMenuToggle").setAttribute("aria-expanded","false"); }
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSidebar(); });
 
 /* ============================ RENDER: SIDEBAR ============================ */
@@ -3075,9 +3099,7 @@ function init(){
   document.getElementById("btnPrevChart").addEventListener("click", ()=>navigateChart(-1));
   document.getElementById("btnNextChart").addEventListener("click", ()=>navigateChart(1));
 
-  const toggleSidebar=()=>{ const isOpen=document.getElementById("sidebar").classList.contains("open"); isOpen ? closeSidebar() : openSidebar(); };
-  document.getElementById("btnMenuToggle").addEventListener("click", toggleSidebar);
-  document.getElementById("btnMenuToggleLive").addEventListener("click", toggleSidebar);
+  document.getElementById("btnMenuToggle").addEventListener("click", ()=>{ const isOpen=document.getElementById("sidebar").classList.contains("open"); isOpen ? closeSidebar() : openSidebar(); });
   document.getElementById("overlay").addEventListener("click", closeSidebar);
 
   document.getElementById("btnNewChart").addEventListener("click", ()=>{
