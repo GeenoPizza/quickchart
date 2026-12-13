@@ -63,6 +63,37 @@
  #qcd-app #topbar .tb-title{font-size:17px;}
 }
 
+
+@media(max-width:600px){
+  #qcd-app #topbar{
+    position:relative;display:grid;grid-template-columns:1fr;
+    grid-template-rows:auto auto;justify-content:stretch;align-items:center;
+    height:auto;min-height:0;padding:9px 10px 10px;gap:8px;overflow:visible;
+  }
+  #qcd-app .tb-brand{
+    position:relative;left:auto;top:auto;transform:none;
+    grid-row:1;justify-self:center;min-width:0;max-width:100%;
+    gap:8px;white-space:nowrap;
+  }
+  #qcd-app #topbar .tb-title{font-size:20px;}
+  #qcd-app #btnMenuToggle{
+    position:absolute;left:10px;top:10px;transform:none;z-index:3;
+    width:36px;height:36px;min-width:36px;min-height:36px;flex-basis:36px;
+  }
+  #qcd-app #viewToggle{
+    grid-row:2;justify-self:stretch;width:100%;height:36px;
+    flex:0 0 auto;margin:0;
+  }
+  #qcd-app #viewToggle button{font-size:10px;gap:5px;padding:0 5px;}
+  #qcd-app #appShell{padding-top:0;}
+  #qcd-app #main{height:calc(100vh - 106px);}
+  #qcd-app #sidebar{top:0;height:100vh;}
+  #qcd-app #overlay{top:0;}
+}
+@media(max-width:360px){
+  #qcd-app #topbar .bo-logo{display:block;height:25px;}
+  #qcd-app #topbar .tb-title{font-size:18px;}
+}
 </style>
 <script>window.QCD_STANDALONE=true;</script>
 <script src="vendor/vexflow-min.js"></script>
