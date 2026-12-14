@@ -667,6 +667,9 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.18),transpa
   #qcd-app #topbar .tb-title{font-size:18px;}
 }
 
+/* Tools navigation button */
+#qcd-app .bo-tools-back{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:8px 13px;border:1px solid rgba(20,184,166,.32);border-radius:10px;background:linear-gradient(135deg,rgba(20,184,166,.14),rgba(20,184,166,.06));color:#a9eee3;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.01em;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+#qcd-app .bo-tools-back:hover{background:rgba(20,184,166,.22);border-color:rgba(20,184,166,.52);color:#effffb;transform:translateY(-1px)}
 </style>
 
 <div id="qcd-app">
@@ -706,7 +709,7 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.18),transpa
       <div class="seg ui-seg" style="grid-column:1/-1;"><button data-ui="sm">Compatta</button><button data-ui="md">Standard</button></div>
     </div>
     <div id="sidebar-footer">
-      QuickChart - uno strumento gratuito prodotto da <a href="https://www.batterista.online" target="_blank" style="color:var(--teal); text-decoration:none; font-weight:bold;">Batterista Online</a>
+      QuickChart - uno strumento gratuito prodotto da <a href="https://www.batterista.online" target="_blank" style="color:var(--teal); text-decoration:none; font-weight:bold;">Batterista Online</a><br><a class="bo-tools-back" href="https://www.batterista.online/tools">← Torna ai Tools</a>
     </div>
   </div>
 
@@ -3235,7 +3238,5 @@ document.addEventListener("DOMContentLoaded", init);
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
 </script>
 
-
-<a class="bo-tools-back" href="https://www.batterista.online/tools">← Torna ai Tools</a>
 </body>
 </html>
