@@ -216,6 +216,16 @@
 #qcd-app .sidebar-new-row {display:grid; grid-template-columns:1fr 1fr; gap:8px;}
 #qcd-app .bo-logo {height:46px; width:auto; display:block; object-fit:contain;}
 #qcd-app #sidebar-top h1 > a {flex:0 0 100%; line-height:0; margin-bottom:2px;}
+#qcd-app #btnHowTo{
+  width:100%;margin:0 0 12px;padding:10px 12px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid rgba(20,184,166,.38);border-radius:10px;
+  background:linear-gradient(135deg,rgba(20,184,166,.15),rgba(20,184,166,.055));
+  color:var(--text);font-size:12px;font-weight:800;letter-spacing:.025em;
+  cursor:pointer;transition:background .18s,border-color .18s,color .18s
+}
+#qcd-app #btnHowTo:hover{background:rgba(20,184,166,.22);border-color:var(--teal);color:#fff}
+#qcd-app #btnHowTo .howto-icon{color:var(--teal);font-size:16px;line-height:1}
 #qcd-app #topbar .bo-logo {height:34px;}
 #qcd-app .cv-brand-logo {height:52px; width:auto; display:block; object-fit:contain; margin:0 auto 4px auto;}
 #qcd-app #chartList {flex:1; overflow-y:auto; padding:8px;}
@@ -669,6 +679,46 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.18),transpa
 
 /* Tools navigation button */
 #qcd-app #tools-return-footer{padding:18px 12px 30px;text-align:center;color:var(--text-dim);font-size:11.5px;line-height:1.55;border-top:1px solid var(--border);}
+#qcd-app .howto-overlay{
+  position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.82);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  display:flex;align-items:center;justify-content:center;padding:18px
+}
+#qcd-app .howto-overlay[hidden]{display:none!important}
+#qcd-app .howto-modal{
+  position:relative;width:100%;max-width:760px;max-height:88vh;overflow-y:auto;
+  padding:34px 38px 26px;border:1px solid rgba(20,184,166,.3);
+  border-radius:16px;background:linear-gradient(145deg,#17211f,#101519 62%,#0b1014);
+  box-shadow:0 28px 90px rgba(0,0,0,.62);color:var(--text)
+}
+#qcd-app .howto-close{
+  position:sticky;float:right;top:0;margin:-8px -10px 0 12px;
+  width:36px;height:36px;min-width:36px;min-height:36px;padding:0;
+  border:1px solid var(--border);border-radius:50%;background:rgba(255,255,255,.05);
+  color:var(--text);font-size:25px;line-height:1;cursor:pointer
+}
+#qcd-app .howto-kicker{color:var(--teal);font-size:10px;font-weight:900;letter-spacing:.18em;margin:4px 0 9px}
+#qcd-app .howto-modal h2{font-size:30px;font-weight:900;letter-spacing:-.04em;margin:0 0 8px}
+#qcd-app .howto-intro{font-size:13px;line-height:1.7;color:var(--text-dim);margin:0 0 24px;max-width:620px}
+#qcd-app .howto-section{display:grid;grid-template-columns:34px 1fr;gap:13px;padding:18px 0;border-top:1px solid var(--border)}
+#qcd-app .howto-number{font-size:12px;font-weight:900;color:var(--teal);padding-top:2px}
+#qcd-app .howto-section h3{font-size:15px;font-weight:850;margin:0 0 8px;color:var(--text)}
+#qcd-app .howto-section p,#qcd-app .howto-section li{font-size:12.5px;line-height:1.72;color:var(--text-dim)}
+#qcd-app .howto-section p{margin:0 0 8px}
+#qcd-app .howto-section ul{margin:5px 0 9px;padding-left:19px}
+#qcd-app .howto-section b{color:var(--text);font-weight:800}
+#qcd-app .howto-optional{display:inline-block;margin-left:7px;padding:3px 6px;border-radius:4px;background:rgba(20,184,166,.12);color:var(--teal);font-size:9px;letter-spacing:.08em;vertical-align:2px}
+#qcd-app .howto-tip{margin-top:12px;padding:14px 16px;border:1px solid rgba(20,184,166,.22);border-radius:10px;background:rgba(20,184,166,.07);font-size:12px;line-height:1.7;color:var(--text-dim)}
+#qcd-app .howto-tip b{color:var(--teal)}
+#qcd-app .howto-bottom{margin-top:22px;padding-top:15px;border-top:1px solid var(--border);font-size:10px;color:var(--text-dim);text-align:center}
+#qcd-app .howto-bottom a{color:var(--teal);text-decoration:none;font-weight:800}
+@media(max-width:600px){
+  #qcd-app .howto-overlay{padding:9px}
+  #qcd-app .howto-modal{max-height:92vh;padding:25px 19px 20px;border-radius:13px}
+  #qcd-app .howto-modal h2{font-size:26px}
+  #qcd-app .howto-section{grid-template-columns:25px 1fr;gap:9px;padding:15px 0}
+  #qcd-app .howto-section p,#qcd-app .howto-section li{font-size:12px}
+}
 #qcd-app #tools-return-footer>a:first-of-type{color:var(--teal);text-decoration:none;font-weight:bold;}
 #qcd-app #tools-return-footer .bo-tools-back{display:inline-flex;align-items:center;justify-content:center;margin-top:11px;padding:9px 15px;border:1px solid rgba(20,184,166,.38);border-radius:11px;background:linear-gradient(135deg,rgba(20,184,166,.17),rgba(20,184,166,.07));color:#baf5ec;text-decoration:none;font-size:12px;font-weight:750;letter-spacing:.01em;box-shadow:0 4px 16px rgba(0,0,0,.16);transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
 #qcd-app #tools-return-footer .bo-tools-back:hover{background:rgba(20,184,166,.24);border-color:rgba(20,184,166,.58);color:#fff;transform:translateY(-1px)}
@@ -692,10 +742,84 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.18),transpa
 
 <div id="overlay"></div>
 
+<div id="howToOverlay" class="howto-overlay" hidden>
+  <section class="howto-modal" role="dialog" aria-modal="true" aria-labelledby="howToTitle">
+    <button type="button" class="howto-close" id="howToClose" aria-label="Chiudi la guida">×</button>
+    <div class="howto-kicker">QUICKCHART · GUIDA RAPIDA</div>
+    <h2 id="howToTitle">Come si usa</h2>
+    <p class="howto-intro">Crea una chart per ricordare la struttura di un brano e avere sott'occhio le informazioni che ti servono durante prove e concerti.</p>
+
+    <div class="howto-section">
+      <span class="howto-number">01</span>
+      <div>
+        <h3>Imposta il brano</h3>
+        <p>Inserisci il <b>titolo</b> e, se vuoi, l'<b>artista</b>. Imposta i <b>BPM</b> con i pulsanti − e + oppure scrivendo il valore (da 20 a 320), scegli il <b>metro</b> e il <b>feel</b> quando disponibile.</p>
+        <p>Il feel permette di scegliere tra <b>Straight</b> e <b>Shuffle</b>. Il BPM viene usato anche dal metronomo e dall'ascolto dei groove.</p>
+      </div>
+    </div>
+
+    <div class="howto-section">
+      <span class="howto-number">02</span>
+      <div>
+        <h3>Main Groove <span class="howto-optional">FACOLTATIVO</span></h3>
+        <p>È lo spazio in cui puoi scrivere il <b>groove principale del brano</b>: il pattern di riferimento che vuoi ricordare o far ascoltare. Non è obbligatorio e puoi lasciarlo vuoto se non ti serve.</p>
+        <p>Tocca i quadratini per inserire i colpi. Ogni tocco cambia lo stato del suono:</p>
+        <ul>
+          <li><b>Hi-Hat:</b> chiuso → aperto → crash.</li>
+          <li><b>Rullante:</b> colpo → ghost note → rim.</li>
+          <li><b>Cassa:</b> colpo.</li>
+          <li><b>Tom/Timpano:</b> attivali con il pulsante dedicato.</li>
+        </ul>
+        <p>Usa <b>+ Battuta</b> per aggiungerne una, <b>Duplica</b> per copiare una battuta e <b>Ascolta</b> per sentire il pattern. <b>Clear</b> cancella le note dopo una seconda conferma.</p>
+      </div>
+    </div>
+
+    <div class="howto-section">
+      <span class="howto-number">03</span>
+      <div>
+        <h3>Costruisci la struttura</h3>
+        <p>Aggiungi le sezioni del brano, ad esempio Intro, Verse, Chorus, Bridge, Solo e Outro. Puoi anche creare una sezione <b>Custom</b> e darle il nome che preferisci.</p>
+        <p>Per ogni sezione puoi:</p>
+        <ul>
+          <li>Impostare il numero di battute con − e +.</li>
+          <li>Scrivere appunti, ad esempio «entra sul 4», «stop» o «raddoppia».</li>
+          <li>Cambiare il colore della sezione.</li>
+          <li>Duplicarla, eliminarla o trascinarla per cambiare l'ordine.</li>
+          <li>Aggiungere un <b>Groove del blocco</b>, se quella sezione ha un pattern diverso dal Main Groove.</li>
+        </ul>
+        <p>Il groove del blocco è indipendente: puoi usarlo per descrivere, per esempio, una variazione nel Chorus o un fill particolare nel Bridge. Anche questo è facoltativo.</p>
+      </div>
+    </div>
+
+    <div class="howto-section">
+      <span class="howto-number">04</span>
+      <div>
+        <h3>Vedi Chart e modalità Live</h3>
+        <p>Passa da <b>Modifica</b> a <b>Vedi Chart</b> per consultare la chart in una vista pulita, con titolo, BPM, metro, Main Groove (se presente), sequenza e dettagli delle sezioni.</p>
+        <p>Nella modalità Live puoi navigare tra le chart della SetList, usare il metronomo con count-in e seguire la struttura: la sezione corrente e quella successiva vengono evidenziate. Puoi anche esportare la chart in <b>PNG</b> o stamparla / salvarla in <b>PDF</b>.</p>
+      </div>
+    </div>
+
+    <div class="howto-section">
+      <span class="howto-number">05</span>
+      <div>
+        <h3>Libreria, salvataggio e backup</h3>
+        <p>Le modifiche vengono salvate automaticamente nel browser sul dispositivo che stai usando. Le chart non vengono sincronizzate automaticamente tra dispositivi o browser diversi.</p>
+        <p><b>Duplica</b> crea una copia della chart selezionata. <b>Salva SetList</b> esporta tutte le chart in un file di backup; <b>Carica SetList</b> importa le chart contenute in un backup nella libreria attuale.</p>
+        <p>Conserva una copia del file SetList in un posto sicuro: è il modo per trasferire le chart su un altro dispositivo o recuperarle in seguito.</p>
+      </div>
+    </div>
+
+    <div class="howto-tip"><b>Un consiglio:</b> non devi compilare tutto. Se ti basta ricordare la sequenza delle sezioni e le battute, lascia vuoto il Main Groove e usa solo la struttura. QuickChart si adatta al livello di dettaglio che ti serve.</div>
+    <div class="howto-bottom">QuickChart · uno strumento gratuito prodotto da <a href="https://www.batterista.online" target="_blank" rel="noopener">Batterista Online</a></div>
+  </section>
+</div>
+
 <div id="appShell">
   <div id="sidebar">
     <div id="sidebar-top">
       <h1><a href="https://www.batterista.online" target="_blank" rel="noopener" title="www.batterista.online"><img class="bo-logo" src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online"></a><span class="app-name">Le tue chart</span></h1>
+      <button type="button" id="btnHowTo" aria-haspopup="dialog" aria-controls="howToOverlay"><span class="howto-icon">ⓘ</span> Come si usa</button>
       <div class="sidebar-new-row">
         <button id="btnNewChart">+ Nuova</button>
         <button id="btnDupChart" title="Crea una copia della chart selezionata">Duplica</button>
@@ -3147,6 +3271,29 @@ function init(){
 
   document.getElementById("btnMenuToggle").addEventListener("click", ()=>{ const isOpen=document.getElementById("sidebar").classList.contains("open"); isOpen ? closeSidebar() : openSidebar(); });
   document.getElementById("overlay").addEventListener("click", closeSidebar);
+
+  const howToOverlay = document.getElementById("howToOverlay");
+  const howToButton = document.getElementById("btnHowTo");
+  const howToClose = document.getElementById("howToClose");
+  function openHowTo(){
+    closeSidebar();
+    howToOverlay.hidden = false;
+    howToButton.setAttribute("aria-expanded","true");
+    howToClose.focus();
+  }
+  function closeHowTo(){
+    howToOverlay.hidden = true;
+    howToButton.setAttribute("aria-expanded","false");
+    howToButton.focus();
+  }
+  howToButton.addEventListener("click",openHowTo);
+  howToClose.addEventListener("click",closeHowTo);
+  howToOverlay.addEventListener("click",(e)=>{
+    if(e.target === howToOverlay) closeHowTo();
+  });
+  document.addEventListener("keydown",(e)=>{
+    if(e.key === "Escape" && !howToOverlay.hidden) closeHowTo();
+  });
 
   document.getElementById("btnNewChart").addEventListener("click", ()=>{
     stopPlayback();
