@@ -748,6 +748,7 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(73,168,255,.18),transpa
     <div class="howto-kicker">QUICKCHART · GUIDA RAPIDA</div>
     <h2 id="howToTitle">Come si usa</h2>
     <p class="howto-intro">Crea una chart per ricordare la struttura di un brano e avere sott'occhio le informazioni che ti servono durante prove e concerti.</p>
+    <p class="howto-intro" style="margin-top:-8px;color:#55dfc5;font-size:12px">Puoi chiudere questa guida: la ritrovi quando vuoi nel menu a sinistra, con il pulsante «Come si usa».</p>
 
     <div class="howto-section">
       <span class="howto-number">01</span>
@@ -3400,7 +3401,8 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
 
 
 <style id="bo-terms-style">
-#bo-terms-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(3,7,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:inherit}
+#bo-terms-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(3,7,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#bo-terms-overlay .bo-terms-card,#bo-terms-overlay .bo-terms-card *{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 #bo-terms-overlay[hidden]{display:none!important}
 #bo-terms-overlay .bo-terms-card{width:min(100%,440px);padding:26px 24px 22px;border:1px solid rgba(92,218,199,.28);border-radius:22px;background:linear-gradient(155deg,#17232b 0%,#10161d 72%);box-shadow:0 24px 90px rgba(0,0,0,.55);color:#edf4f4}
 #bo-terms-overlay .bo-terms-kicker{margin:0 0 10px;color:#55dfc5;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
@@ -3422,10 +3424,11 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
     <p class="bo-terms-intro">Utilizzando QuickChart accetti i Termini di utilizzo di Batterista Online. In sintesi:</p>
     <ul>
       <li>Usa solo contenuti che hai creato o per i quali possiedi le autorizzazioni necessarie.</li>
-      <li>Se inserisci testi, partiture o altri materiali di terzi, sei responsabile dei relativi diritti e del loro utilizzo.</li>
-      <li>Non utilizzare QuickChart per violare diritti d'autore o altri diritti di terzi.</li>
+      <li>Se carichi o inserisci materiali di terzi, sei responsabile dei relativi diritti e del loro utilizzo.</li>
+      <li>Non utilizzare lo strumento per violare diritti d'autore o altri diritti di terzi.</li>
     </ul>
     <p class="bo-terms-foot">La tua accettazione viene salvata su questo browser e non ti verrà richiesta a ogni visita.</p>
+    <p class="bo-terms-full"><a href="https://www.batterista.online/tools#bo-open-terms" target="_blank" rel="noopener">Leggi tutti i Termini e Condizioni</a></p>
     <p class="bo-terms-full"><a href="https://www.batterista.online/tools" target="_blank" rel="noopener">Leggi tutti i Termini e Condizioni</a></p>
     <button class="bo-terms-accept" id="bo-terms-accept" type="button">ACCETTO E CONTINUA</button>
   </div>
