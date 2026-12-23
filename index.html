@@ -3286,8 +3286,18 @@ function init(){
     howToButton.setAttribute("aria-expanded","false");
     howToButton.focus();
   }
-  howToButton.addEventListener("click",openHowTo);
+  howToButton.addEventListener("click",()=>{ try{localStorage.setItem("qcd_howto_seen_v1","1");}catch(e){} openHowTo(); });
   howToClose.addEventListener("click",closeHowTo);
+  // Mostra la guida automaticamente una sola volta, dopo l'accettazione dei termini.
+  function showFirstUseGuide(){
+    let seen=false;
+    try{seen=localStorage.getItem("qcd_howto_seen_v1")==="1";}catch(e){}
+    if(!seen) openHowTo();
+  }
+  document.addEventListener("boTermsAccepted",showFirstUseGuide);
+  let termsAlreadyAccepted=false;
+  try{termsAlreadyAccepted=localStorage.getItem("bo_tools_terms_v1")==="accepted";}catch(e){}
+  if(termsAlreadyAccepted) showFirstUseGuide();
   howToOverlay.addEventListener("click",(e)=>{
     if(e.target === howToOverlay) closeHowTo();
   });
@@ -3399,6 +3409,8 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
 #bo-terms-overlay ul{margin:0 0 17px;padding-left:19px;color:#dce5e6;font-size:13px;line-height:1.55}
 #bo-terms-overlay li{padding-left:3px;margin:7px 0}
 #bo-terms-overlay .bo-terms-foot{margin:0 0 17px;color:#8f9fa3;font-size:11px;line-height:1.45}
+#bo-terms-overlay .bo-terms-full{margin:-7px 0 17px;font-size:12px;line-height:1.4}
+#bo-terms-overlay .bo-terms-full a{color:#55dfc5;text-decoration:underline;text-underline-offset:3px}
 #bo-terms-overlay .bo-terms-accept{display:block;width:100%;min-height:48px;border:0;border-radius:12px;background:linear-gradient(100deg,#35e0c1,#49a8ff);color:#071414;font-family:inherit;font-size:13px;font-weight:800;line-height:1;letter-spacing:.07em;cursor:pointer}
 #bo-terms-overlay .bo-terms-accept:active{transform:scale(.99)}
 @media(max-width:480px){#bo-terms-overlay{padding:16px}#bo-terms-overlay .bo-terms-card{padding:23px 20px 19px;border-radius:19px}}
@@ -3407,13 +3419,14 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
   <div class="bo-terms-card">
     <p class="bo-terms-kicker">Batterista Online · Condizioni d'uso</p>
     <h2 id="bo-terms-title">Prima di iniziare</h2>
-    <p class="bo-terms-intro">Per utilizzare questo strumento, leggi e accetta queste condizioni:</p>
+    <p class="bo-terms-intro">Utilizzando QuickChart accetti i Termini di utilizzo di Batterista Online. In sintesi:</p>
     <ul>
-      <li>Utilizza solo contenuti che hai creato o per i quali possiedi le autorizzazioni necessarie.</li>
-      <li>Se carichi o inserisci audio, testi, partiture o altri materiali di terzi, sei responsabile dei relativi diritti e del loro utilizzo.</li>
-      <li>Non utilizzare lo strumento per violare diritti d'autore o altri diritti di terzi.</li>
+      <li>Usa solo contenuti che hai creato o per i quali possiedi le autorizzazioni necessarie.</li>
+      <li>Se inserisci testi, partiture o altri materiali di terzi, sei responsabile dei relativi diritti e del loro utilizzo.</li>
+      <li>Non utilizzare QuickChart per violare diritti d'autore o altri diritti di terzi.</li>
     </ul>
-    <p class="bo-terms-foot">La tua scelta viene salvata su questo browser e non ti verrà chiesto di accettare nuovamente a ogni visita.</p>
+    <p class="bo-terms-foot">La tua accettazione viene salvata su questo browser e non ti verrà richiesta a ogni visita.</p>
+    <p class="bo-terms-full"><a href="https://www.batterista.online/tools" target="_blank" rel="noopener">Leggi tutti i Termini e Condizioni</a></p>
     <button class="bo-terms-accept" id="bo-terms-accept" type="button">ACCETTO E CONTINUA</button>
   </div>
 </div>
@@ -3434,6 +3447,7 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
     try{localStorage.setItem(key,'accepted');}catch(e){}
     overlay.hidden=true;
     document.documentElement.style.overflow='';
+    document.dispatchEvent(new Event('boTermsAccepted'));
   });
 })();
 </script>
